@@ -41,6 +41,28 @@ If all goes well, this command should always end with the buildslave fully funct
 
 Some hosts don't want to be managed by Ansible.  Some hosts need a manual touch because they are shared by other users and you don't want to upgrade packages willy-nilly all over the place.  To do so, simply mimic the instructions encoded in the [tasks directory](https://github.com/staticfloat/ansible-julia_buildslave/tree/master/tasks) of the `julia_buildslave` role.  In particular, the [`install_buildbot.yml`](https://github.com/staticfloat/ansible-julia_buildslave/blob/master/tasks/install_buildbot.yml) file is the most critical, and can be easily replicated by hand.
 
+Specifically, a minimal buildslave configuration can be created with:
+```
+sudo yum install curl git gcc gcc-c++ gcc-gfortran m4 kernel-devel python python-devel rpmdevtools openssl-devel libedit-devel
+mkdir ~/buildbot
+cd ~/buildbot
+virtualenv sandbox
+source sandbox/bin/activate
+pip install buildbot-slave
+sandbox/bin/buildslave create-slave --keepalive=100 --umask 022 slave build.julialang.org:9989 <buildslave_hostname> <buildslave_password>
+echo '<administrator name> <administrator email>' > slave/info/admin
+echo 'Julia <buildslave_hostname>' > slave/info/host
+```
+
+It is also useful to install the buildslave aliases [as done by `misc.yml`](https://github.com/staticfloat/ansible-julia_buildslave/blob/2757b7ee996715df4e11f73dbfaebe557daab19a/tasks/misc.yml#L50-L56), doable with the following commands:
+```
+curl -L https://raw.githubusercontent.com/staticfloat/ansible-julia_buildslave/master/files/buildslavealiases -o ~/buildslavealiases
+echo "source ~/buildslavealiases" >> ~/.bashrc
+```
+This allows you to type the commands `buildslave_start` and `buildslave_stop` to easily administer the buildslave process on your machine.
+
 ## Build master reconfiguration
 
 When adding a new buildslave, the buildmaster must be configured to accept it as well.  Modify the [`inventory.py`](https://github.com/staticfloat/julia-buildbot/blob/master/master/inventory.py) file to include whatever the new buildslave is, and add the slave to whatever builders it needs to be added to.
+
+An example of this is shown for [the addition of the `centos7.2-ppc64le` builder](https://github.com/staticfloat/julia-buildbot/commit/54289240e4dcd728f326a1c40a249128cb796c49), which added a new builder and a new architecture (`ppc64le`) to the inventory of buildslaves.
