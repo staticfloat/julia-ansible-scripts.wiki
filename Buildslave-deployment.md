@@ -65,4 +65,4 @@ This allows you to type the commands `buildslave_start` and `buildslave_stop` to
 
 When adding a new buildslave, the buildmaster must be configured to accept it as well.  Modify the [`inventory.py`](https://github.com/staticfloat/julia-buildbot/blob/master/master/inventory.py) file to include whatever the new buildslave is, and add the slave to whatever builders it needs to be added to.
 
-An example of this is shown for [the addition of the `centos7.2-ppc64le` builder](https://github.com/staticfloat/julia-buildbot/commit/54289240e4dcd728f326a1c40a249128cb796c49), which added a new builder and a new architecture (`ppc64le`) to the inventory of buildslaves.
+An example of this is shown for [the addition of the `centos7.2-ppc64le` buildslave](https://github.com/staticfloat/julia-buildbot/commit/54289240e4dcd728f326a1c40a249128cb796c49), which added a new buildslave and a new architecture (`ppc64le`) to the inventory of buildslaves, and added a the new buildslave to the `tarball` builder.
