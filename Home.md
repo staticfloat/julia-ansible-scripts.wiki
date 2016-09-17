@@ -1,1 +1,1 @@
-Welcome to the julia-ansible-scripts wiki!
+This repository contains everything there is to do with buildslave deployment.  I suggest you check out [[Buildslave Deployment|Buildslave-deployment]], as it has most of the good stuff on this wiki.
