@@ -48,10 +48,10 @@ mkdir ~/buildbot
 cd ~/buildbot
 virtualenv sandbox
 source sandbox/bin/activate
-pip install buildbot-slave
-sandbox/bin/buildslave create-slave --keepalive=100 --umask 022 slave build.julialang.org:9989 <buildslave_hostname> <buildslave_password>
-echo '<administrator name> <administrator email>' > slave/info/admin
-echo 'Julia <buildslave_hostname>' > slave/info/host
+pip install buildbot-worker
+sandbox/bin/buildbot-worker create-worker --keepalive=100 --umask 022 worker build.julialang.org:9989 <buildworker_hostname> <buildworker_password>
+echo 'Elliot Saba <staticfloat@gmail.com>' > worker/info/admin
+echo 'Julia <buildworker_hostname>' > worker/info/host
 ```
 
 It is also useful to install the buildslave aliases [as done by `misc.yml`](https://github.com/staticfloat/ansible-julia_buildslave/blob/2757b7ee996715df4e11f73dbfaebe557daab19a/tasks/misc.yml#L50-L56), doable with the following commands:
