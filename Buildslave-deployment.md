@@ -49,7 +49,7 @@ cd ~/buildbot
 virtualenv sandbox
 source sandbox/bin/activate
 pip install buildbot-worker
-sandbox/bin/buildbot-worker create-worker --keepalive=100 --umask 022 worker build.julialang.org:9989 <buildworker_hostname> <buildworker_password>
+sandbox/bin/buildbot-worker create-worker --keepalive=100 --umask 0o22 worker build.julialang.org:9989 <buildworker_hostname> <buildworker_password>
 echo 'Elliot Saba <staticfloat@gmail.com>' > worker/info/admin
 echo 'Julia <buildworker_hostname>' > worker/info/host
 ```
